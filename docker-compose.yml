@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  a-stock-report:
+    build: .
+    volumes:
+      - ./reports:/app/reports
+    restart: always
+    container_name: a-stock-report
+    environment:
+      - TZ=Asia/Shanghai
