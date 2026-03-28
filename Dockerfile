@@ -1,13 +1,13 @@
-FROM openjdk:11-slim
+# FROM openjdk:11-slim
+FROM openjdk:27-ea-oraclelinux10
 
 WORKDIR /app
 
 # 安装sbt
-RUN apt-get update && apt-get install -y curl gnupg2 && \  \
-    echo "deb https://repo.scala-sbt.org/scalasbt/debian all main" > /etc/apt/sources.list.d/sbt.list && \  \
-    echo "deb https://repo.scala-sbt.org/scalasbt/debian /" > /etc/apt/sources.list.d/sbt_old.list && \  \
-    curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89B84B2DF73499E82A75642AC823" | apt-key add && \  \
-    apt-get update && apt-get install -y sbt
+RUN dnf update -y && dnf install -y curl gnupg2 && \
+    curl -L https://repo.scala-sbt.org/scalasbt/rpm/sbt-1.9.7.rpm -o sbt.rpm && \
+    dnf install -y ./sbt.rpm && \
+    rm -f sbt.rpm
 
 # 拷贝项目文件
 COPY . /app
